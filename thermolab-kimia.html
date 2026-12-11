@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>THERMOLAB – Termokimia</title>
+<meta name="claude:search" content="THERMOLAB adalah aplikasi belajar Termokimia untuk SMA Kelas XI. Berisi sembilan modul, kalorimeter virtual, kalkulator ΔH, Hukum Hess, energi ikatan, dan kuis dengan pembahasan. Tampilan navy dan emas ala laboratorium digital.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--n:#101D3A;--m:#17294F;--r:#245A91;--c:#48C6D8;--g:#E7B84B;--ok:#16866B;--bad:#D65C56;--t:#fff;--mut:#a9b8d4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font:16px/1.55 system-ui,Segoe UI,Roboto,sans-serif;background:radial-gradient(circle at 80% 0,#245A9166,transparent 50%),var(--n);color:var(--t);min-height:100vh}
+nav{position:fixed;left:0;top:0;bottom:0;width:230px;background:var(--m);padding:calc(16px + env(safe-area-inset-top,0px)) 12px 12px;border-right:1px solid #48C6D833;overflow:auto;z-index:5;transition:.25s}
+nav h1{font-size:20px;margin:0 0 2px;color:var(--g);letter-spacing:2px}nav small{color:var(--mut)}
+nav a{display:block;padding:10px 12px;margin:4px 0;border-radius:10px;color:var(--t);text-decoration:none;cursor:pointer}
+nav a:hover,nav a.on{background:#48C6D822;color:var(--c)}
+#bar{display:none;position:fixed;top:0;left:0;right:0;background:var(--m);padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;z-index:6;align-items:center;gap:10px}
+#bar button{font-size:22px}
+main{margin-left:230px;padding:24px;max-width:980px}
+.card{background:#ffffff12;border:1px solid #48C6D833;border-radius:16px;padding:18px;margin:0 0 16px;backdrop-filter:blur(6px)}
+.card h2,.card h3{margin-top:0;color:var(--g)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+button,.btn{background:linear-gradient(135deg,var(--c),var(--r));color:#fff;border:0;border-radius:10px;padding:10px 16px;font:inherit;cursor:pointer;transition:.15s}
+button:hover{transform:translateY(-2px);box-shadow:0 6px 16px #48C6D844}
+button.alt{background:#ffffff1c}button.gold{background:var(--g);color:var(--n);font-weight:700}
+nav button,#bar button{background:none}
+input,select{background:#0b1530;color:#fff;border:1px solid #48C6D866;border-radius:8px;padding:8px;font:inherit;width:100%}
+label{display:block;font-size:14px;color:var(--mut);margin-top:8px}
+.f{background:#0b1530;border-left:4px solid var(--g);padding:10px 14px;border-radius:8px;margin:10px 0;font-family:Cambria,Georgia,serif;font-size:18px;overflow-x:auto}
+.bar{height:10px;background:#ffffff22;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c),var(--g))}
+.tag{font-size:12px;padding:2px 8px;border-radius:9px;background:#ffffff22}.ok{color:#4fe3b9}.no{color:#ff8a84}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;background:#ffffff14}
+.opt.right{background:var(--ok)}.opt.wrong{background:var(--bad)}
+canvas{width:100%;max-width:520px;background:#0b1530;border-radius:10px}
+.warn{font-size:13px;color:var(--g)}
+@media(max-width:800px){nav{transform:translateX(-100%)}nav.open{transform:none}#bar{display:flex}main{margin:0;padding:70px 12px 20px}}
+</style></head><body>
+<div id="bar"><button onclick="document.querySelector('nav').classList.toggle('open')" aria-label="Menu">☰</button><b style="color:var(--g)">THERMOLAB</b></div>
+<nav><h1>⚗ THERMOLAB</h1><small>Explore Energy, Understand Reactions, Discover Chemistry.</small><div id="menu" style="margin-top:14px"></div></nav>
+<main id="v"></main>
+<script>
+const M=[
+["Sistem dan Lingkungan","Termokimia mempelajari kalor yang menyertai reaksi kimia. <b>Sistem</b> adalah bagian alam semesta yang diamati; <b>lingkungan</b> adalah segala sesuatu di luar sistem, dipisahkan oleh batas sistem.<ul><li><b>Terbuka</b>: materi dan energi dapat keluar-masuk (panci tanpa tutup).</li><li><b>Tertutup</b>: hanya energi yang bertukar (botol tertutup rapat).</li><li><b>Terisolasi</b>: tidak ada pertukaran materi maupun energi (termos, model ideal).</li></ul>",""],
+["Entalpi dan Perubahan Entalpi","Entalpi (H) adalah total energi sistem pada tekanan tetap, mencakup energi dalam dan kerja tekanan-volume. Yang dapat diukur adalah perubahannya (ΔH), satuan kJ atau kJ/mol.","H = U + pV<br>ΔH = H produk − H reaktan"],
+["Reaksi Eksoterm dan Endoterm","<b>Eksoterm</b>: kalor mengalir dari sistem ke lingkungan, suhu lingkungan naik, ΔH &lt; 0 (pembakaran kayu, bahan bakar, netralisasi). <b>Endoterm</b>: sistem menyerap kalor, suhu lingkungan turun, ΔH &gt; 0 (pelarutan NH₄NO₃, penguraian CaCO₃ dengan pemanasan). Suhu bukan entalpi: suhu adalah akibat yang teramati dari aliran kalor.","Eksoterm: ΔH &lt; 0 | Endoterm: ΔH &gt; 0"],
+["ΔH, Diagram Energi, Eksoterm, Endoterm","Pada diagram tingkat energi eksoterm, produk berada di bawah reaktan (ΔH negatif). Pada endoterm, produk di atas reaktan (ΔH positif). Contoh: H reaktan = 100 kJ, H produk = 40 kJ → ΔH = 40 − 100 = −60 kJ (eksoterm). Coba kalkulator di menu Laboratorium.","ΔH = ΣH produk − ΣH reaktan"],
+["Persamaan Termokimia","Persamaan reaksi setara yang menyertakan wujud zat dan nilai ΔH. Contoh: H₂(g) + ½O₂(g) → H₂O(l)  ΔH = −285,8 kJ.<ul><li>Reaksi dibalik → tanda ΔH berubah.</li><li>Koefisien dikali n → ΔH dikali n; dibagi n → ΔH dibagi n.</li><li>Wujud zat harus ditulis (H₂O(g) dan H₂O(l) memiliki ΔH berbeda).</li></ul>Contoh: 2H₂ + O₂ → 2H₂O(l) memiliki ΔH = 2 × (−285,8) = −571,6 kJ.","aA + bB → cC  ΔH = … kJ"],
+["Perubahan Entalpi Standar (ΔH°)","Keadaan standar (acuan buku ini): suhu 298 K (25 °C) dan tekanan 1 atm. Unsur dalam bentuk standarnya (O₂, H₂, C grafit) memiliki ΔH°f = 0. Data ΔH°f (kJ/mol): CH₄(g) −74,8; CO₂(g) −393,5; H₂O(l) −285,8; H₂O(g) −241,8; CO(g) −110,5.<br>Contoh: CH₄ + 2O₂ → CO₂ + 2H₂O(l): ΔH° = [−393,5 + 2(−285,8)] − [−74,8] = <b>−890,3 kJ</b>.","ΔH° reaksi = ΣnΔH°f produk − ΣnΔH°f reaktan"],
+["Penentuan dan Pengukuran ΔH","Kalorimetri mengukur kalor dari perubahan suhu larutan. Asumsi: tidak ada kalor hilang ke lingkungan dan kalor jenis larutan ≈ air (4,18 J/g·°C). <b>Hukum Hess</b>: ΔH total hanya bergantung pada keadaan awal dan akhir, tidak pada jalurnya. Contoh: C + O₂ → CO₂ (−393,5) dan CO + ½O₂ → CO₂ (−283,0) memberi C + ½O₂ → CO: −393,5 + 283,0 = −110,5 kJ.","q = m × c × ΔT<br>q reaksi = −q larutan<br>ΔH total = ΔH₁ + ΔH₂ + ΔH₃"],
+["Energi Ikatan","Pemutusan ikatan <b>membutuhkan</b> energi (endoterm); pembentukan ikatan <b>melepaskan</b> energi (eksoterm). Karena memakai energi ikatan <i>rata-rata</i>, hasilnya hanya perkiraan. Data (kJ/mol): H–H 436; O=O 498; O–H 463; C–H 413; C=O 799.","ΔH ≈ Σ energi ikatan diputus − Σ energi ikatan terbentuk"],
+["Bahan Bakar Fosil, Perubahan Iklim, Pemanasan Global","Batu bara, minyak bumi, dan gas alam terbentuk dari sisa makhluk hidup purba. Pembakarannya eksoterm tetapi menghasilkan CO₂, gas rumah kaca yang memerangkap radiasi inframerah dan memicu pemanasan global. Solusi: efisiensi energi dan energi terbarukan (surya, panas bumi, air). Konteks Indonesia: batu bara untuk PLTU, LPG untuk memasak, panas bumi di Sumatra dan Jawa. Hitung emisi sederhana di menu Laboratorium.","CH₄ + 2O₂ → CO₂ + 2H₂O  ΔH° = −890,3 kJ"]];
+const Q=[
+["Botol minuman tertutup rapat yang direndam air panas adalah sistem…",["tertutup","terbuka","terisolasi","tidak berbatas"],0,"Tutup mencegah materi keluar, tetapi kalor tetap bisa berpindah."],
+["Jika H reaktan 250 kJ dan H produk 180 kJ, maka ΔH adalah…",["−70 kJ","+70 kJ","+430 kJ","−430 kJ"],0,"ΔH = H produk − H reaktan = 180 − 250 = −70 kJ (eksoterm)."],
+["Pelarutan NH₄NO₃ membuat gelas terasa dingin. Reaksi ini…",["endoterm, ΔH > 0","eksoterm, ΔH > 0","eksoterm, ΔH < 0","endoterm, ΔH < 0"],0,"Sistem menyerap kalor dari lingkungan, sehingga suhu lingkungan turun dan ΔH positif."],
+["Pada diagram energi eksoterm, posisi produk adalah…",["di bawah reaktan","di atas reaktan","sama dengan reaktan","tidak dapat ditentukan"],0,"ΔH negatif berarti entalpi produk lebih rendah."],
+["Reaksi: H₂ + ½O₂ → H₂O(l), ΔH = −285,8 kJ. Untuk 2H₂O(l) → 2H₂ + O₂, ΔH adalah…",["+571,6 kJ","−571,6 kJ","+285,8 kJ","−285,8 kJ"],0,"Dibalik: tanda berubah; dikali 2: nilai dikali 2."],
+["ΔH°f suatu unsur dalam bentuk standarnya adalah…",["nol","negatif","positif","bergantung massa"],0,"Unsur standar adalah acuan, sehingga ΔH°f = 0."],
+["100 g larutan (c = 4,18 J/g°C) naik 3,0 °C. Kalor yang diserap larutan adalah…",["1254 J","418 J","125,4 J","12,54 kJ"],0,"q = 100 × 4,18 × 3,0 = 1254 J."],
+["Pernyataan benar tentang energi ikatan:",["Pemutusan ikatan memerlukan energi","Pembentukan ikatan memerlukan energi","Pemutusan ikatan melepas energi","Keduanya melepas energi"],0,"Memutus ikatan butuh energi; membentuknya melepas energi."],
+["Gas rumah kaca utama hasil pembakaran bahan bakar fosil adalah…",["CO₂","N₂","O₂","Ar"],0,"CO₂ menyerap radiasi inframerah dan memperkuat efek rumah kaca."]];
+let S={done:{},q:[]};try{S=JSON.parse(localStorage.getItem('tl'))||S}catch(e){}
+const save=()=>{try{localStorage.setItem('tl',JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s),V=$('#v'),f=(x,d=1)=>Number(x).toFixed(d).replace('.',',');
+const nums=id=>parseFloat(String($(id).value).replace(',','.'));
+function menu(h){$('#menu').innerHTML=[['dash','🏠 Dasbor'],['lab','🧪 Laboratorium'],['quiz','📝 Kuis'],['about','ℹ️ Tentang']].map(([k,t])=>`<a class="${h==k?'on':''}" href="#${k}">${t}</a>`).join('')+'<hr style="border-color:#ffffff22">'+M.map((m,i)=>`<a class="${h=='m'+i?'on':''}" href="#m${i}">${S.done[i]?'✅':'📘'} ${i+1}. ${m[0].split(',')[0]}</a>`).join('')}
+function dash(){const d=Object.keys(S.done).length,p=Math.round(d/9*100),a=S.q.length,avg=a?Math.round(S.q.reduce((s,x)=>s+x,0)/a):null,nx=M.findIndex((_,i)=>!S.done[i]);
+return `<div class="card"><h2>TERMOKIMIA</h2><p>Kimia • SMA/MA Kelas XI • Fase F • Kurikulum Merdeka<br>Selamat datang di laboratorium virtual. Pelajari 9 modul, jalankan eksperimen, lalu uji pemahamanmu.</p>
+<div class="grid"><div><b>${d}/9</b><br><small>Modul selesai</small></div><div><b>${p}%</b><br><small>Progres</small></div><div><b>${a}</b><br><small>Percobaan kuis</small></div><div><b>${avg===null?'–':avg}</b><br><small>Rata-rata nilai kuis</small></div></div>
+<div class="bar" style="margin-top:12px"><i style="width:${p}%"></i></div><p><small>Data dihitung dari aktivitasmu sendiri dan tersimpan di peramban ini.</small></p>
+${nx>=0?`<button class="gold" onclick="location.hash='m${nx}'">Lanjut: Modul ${nx+1}</button>`:'<b class="ok">🏅 Semua modul selesai!</b>'}</div>
+<h3>Jalur Belajar</h3><div class="grid">${M.map((m,i)=>`<div class="card"><span class="tag">Modul ${i+1} • ${S.done[i]?'Selesai':'Belum selesai'}</span><h3 style="font-size:17px;margin:8px 0">${m[0]}</h3><button onclick="location.hash='m${i}'">Buka Materi</button></div>`).join('')}</div>`}
+function mod(i){const m=M[i];return `<div class="card"><button class="alt" onclick="location.hash='dash'">← Dasbor</button><h2>Modul ${i+1}: ${m[0]}</h2><div>${m[1]}</div>${m[2]?`<div class="f">${m[2]}</div>`:''}</div>
+${i==0?sysDemo():''}<div class="card"><button class="gold" onclick="S.done[${i}]=1;save();alert('Modul ditandai selesai');location.hash='${i<8?'m'+(i+1):'quiz'}'">✔ Tandai selesai</button> <button class="alt" onclick="location.hash='lab'">Coba di Laboratorium</button></div>`}
+function sysDemo(){return `<div class="card"><h3>Eksplorasi tiga sistem</h3><select id="sy" onchange="sy()"><option value="0">Panci terbuka</option><option value="1">Botol tertutup</option><option value="2">Termos (terisolasi)</option></select><p id="syo" style="margin-top:10px"></p></div>`}
+function sy(){const t=['Sistem <b>terbuka</b>: uap (materi) dan kalor (energi) keluar.','Sistem <b>tertutup</b>: materi tidak keluar, kalor tetap dapat berpindah.','Sistem <b>terisolasi</b>: tidak ada pertukaran materi maupun energi (model ideal).'];$('#syo').innerHTML=t[$('#sy').value]}
+function lab(){return `<div class="card"><h2>Laboratorium Virtual</h2><p class="warn">⚠ Eksperimen virtual adalah model pembelajaran, bukan pengganti prosedur keselamatan di laboratorium nyata.</p></div>
+<div class="card"><h3>LAB 02 – Kalorimeter</h3><p><small>Tujuan: menentukan ΔH pelarutan. Asumsi: tidak ada kalor hilang ke lingkungan; kalor jenis larutan ≈ air; kalor kalorimeter diabaikan. Contoh bawaan: 1,0 g NaOH (0,025 mol) dalam 100 g air.</small></p>
+<div class="grid"><div><label>Massa larutan (g)</label><input id="cm" value="100"></div><div><label>Kalor jenis (J/g°C)</label><input id="cc" value="4,18"></div><div><label>Suhu awal (°C)</label><input id="c0" value="22,0"></div><div><label>Suhu akhir (°C)</label><input id="c1" value="24,6"></div><div><label>Mol zat</label><input id="cn" value="0,025"></div></div>
+<p><button onclick="cal()">▶ Mulai eksperimen</button></p><canvas id="cv" width="520" height="220"></canvas><div id="co"></div></div>
+<div class="card"><h3>Kalkulator ΔH & diagram energi</h3><div class="grid"><div><label>H reaktan (kJ)</label><input id="hr" value="100"></div><div><label>H produk (kJ)</label><input id="hp" value="40"></div></div><p><button onclick="dh()">Hitung</button></p><div id="ho"></div></div>
+<div class="card"><h3>LAB 03 – Hukum Hess</h3><p>Target: C(s) + ½O₂(g) → CO(g).<br>Tahap 1: C + O₂ → CO₂  ΔH₁ = −393,5 kJ<br>Tahap 2: CO₂ → CO + ½O₂ (kebalikan CO + ½O₂ → CO₂, ΔH = −283,0 kJ)</p><label>ΔH₂ (kJ)</label><input id="h2"><label>ΔH total (kJ)</label><input id="ht"><p><button onclick="hess()">Periksa</button></p><div id="hso"></div></div>
+<div class="card"><h3>LAB 04 – Energi Ikatan (perkiraan)</h3><select id="br" onchange="bond()"><option value="0">2H₂ + O₂ → 2H₂O</option><option value="1">CH₄ + 2O₂ → CO₂ + 2H₂O</option></select><div id="bo" style="margin-top:8px"></div></div>
+<div class="card"><h3>Kalkulator emisi sederhana</h3><label>Bensin per minggu (liter)</label><input id="em" value="10"><p><button onclick="emi()">Hitung</button></p><div id="eo"></div></div>`}
+function cal(){const m=nums('#cm'),c=nums('#cc'),a=nums('#c0'),b=nums('#c1'),n=nums('#cn');if([m,c,a,b,n].some(isNaN)||m<=0||c<=0||n<=0)return alert('Isi semua kolom dengan angka positif.');
+const x=$('#cv').getContext('2d'),W=520,H=220,lo=Math.min(a,b)-1,hi=Math.max(a,b)+1,N=40;let k=0;
+const T=t=>a+(b-a)*(1-Math.exp(-t/8)),X=t=>40+t/N*460,Y=v=>H-30-(v-lo)/(hi-lo)*(H-60);
+x.clearRect(0,0,W,H);x.fillStyle='#fff';x.font='12px sans-serif';x.fillText('Suhu (°C) vs waktu',40,14);x.fillText(f(hi),4,Y(hi));x.fillText(f(lo),4,Y(lo));x.fillText('t',500,H-8);x.strokeStyle='#48C6D8';x.beginPath();x.moveTo(X(0),Y(a));
+const id=setInterval(()=>{k++;x.lineTo(X(k),Y(T(k)));x.stroke();if(k>=N){clearInterval(id);res()}},50);
+function res(){const q=m*c*(b-a),dH=-q/n/1000,ex=dH<0;$('#co').innerHTML=`<p>ΔT = ${f(b-a)} °C<br>q larutan = ${m} × ${f(c,2)} × ${f(b-a)} = <b>${f(q,0)} J</b><br>q reaksi = −${f(q,0)} J<br>ΔH = q reaksi ÷ n = <b>${f(dH)} kJ/mol</b><br>Kesimpulan: <b class="${ex?'ok':'no'}">${b==a?'tidak ada perubahan kalor':ex?'EKSOTERM (suhu naik, ΔH < 0)':'ENDOTERM (suhu turun, ΔH > 0)'}</b></p>`}}
+function dh(){const r=nums('#hr'),p=nums('#hp');if(isNaN(r)||isNaN(p))return alert('Masukkan angka.');const d=p-r,mx=Math.max(Math.abs(r),Math.abs(p),1);const bar=(l,v,c)=>`<div style="display:inline-block;width:45%;text-align:center"><div style="height:${Math.max(4,Math.abs(v)/mx*120)}px;background:${c};border-radius:6px 6px 0 0"></div>${l}: ${f(v)}</div>`;
+$('#ho').innerHTML=`<div style="display:flex;align-items:flex-end;height:150px;gap:6px">${bar('Reaktan',r,'#245A91')}${bar('Produk',p,d<0?'#16866B':'#D65C56')}</div><p>ΔH = ${f(p)} − (${f(r)}) = <b>${f(d)} kJ</b> → <b>${d<0?'eksoterm (produk lebih rendah)':d>0?'endoterm (produk lebih tinggi)':'tidak berubah'}</b></p>`}
+function hess(){const a=nums('#h2'),t=nums('#ht');if(isNaN(a)||isNaN(t))return alert('Isi kedua kolom.');const o=Math.abs(a-283)<.1&&Math.abs(t+110.5)<.1;$('#hso').innerHTML=o?'<b class="ok">✔ Benar! ΔH₂ = +283,0 kJ (tanda dibalik); total = −393,5 + 283,0 = −110,5 kJ.</b>':`<b class="no">✘ Belum tepat.</b> Reaksi dibalik → tanda ΔH berubah (+283,0). Lalu jumlahkan: ΔH₁ + ΔH₂.`}
+const BE={'H–H':436,'O=O':498,'O–H':463,'C–H':413,'C=O':799},RX=[[[['H–H',2],['O=O',1]],[['O–H',4]]],[[['C–H',4],['O=O',2]],[['C=O',2],['O–H',4]]]];
+function bond(){const r=RX[$('#br').value],s=l=>l.reduce((t,[b,n])=>t+BE[b]*n,0),a=s(r[0]),b=s(r[1]),L=l=>l.map(([k,n])=>`${n} × ${k} (${BE[k]})`).join(' + ');
+$('#bo').innerHTML=`Diputus (butuh energi): ${L(r[0])} = <b>${a} kJ</b><br>Terbentuk (melepas energi): ${L(r[1])} = <b>${b} kJ</b><br>ΔH ≈ ${a} − ${b} = <b>${a-b} kJ</b> (${a-b<0?'eksoterm':'endoterm'}). <small>Perkiraan karena memakai energi ikatan rata-rata.</small>`}
+function emi(){const l=nums('#em');if(isNaN(l)||l<0)return alert('Masukkan angka ≥ 0.');$('#eo').innerHTML=`Perkiraan CO₂: ${f(l*2.3)} kg/minggu ≈ ${f(l*2.3*52,0)} kg/tahun. <small>Memakai faktor kasar ±2,3 kg CO₂ per liter bensin.</small>`}
+let qs=[],qi=0,sc=0,ans=false;
+function quiz(){qs=Q.map(x=>{const o=x[1].map((t,i)=>[t,i==x[2]]).sort(()=>Math.random()-.5);return{q:x[0],o,e:x[3]}}).sort(()=>Math.random()-.5);qi=0;sc=0;return '<div id="qz"></div>'}
+function qr(){const z=$('#qz');if(qi>=qs.length){const n=Math.round(sc/qs.length*100);S.q.push(n);save();menu('quiz');return z.innerHTML=`<div class="card"><h2>Nilai: ${n}</h2><p>${sc} dari ${qs.length} benar.</p><button onclick="route()">Ulangi</button></div>`}
+const x=qs[qi];ans=false;z.innerHTML=`<div class="card"><span class="tag">Soal ${qi+1}/${qs.length}</span><h3>${x.q}</h3>${x.o.map((o,i)=>`<button class="opt" onclick="pick(${i})">${o[0]}</button>`).join('')}<div id="fb"></div></div>`}
+function pick(i){if(ans)return;ans=true;const x=qs[qi];if(x.o[i][1])sc++;document.querySelectorAll('.opt').forEach((b,j)=>b.classList.add(x.o[j][1]?'right':j==i?'wrong':'x'));$('#fb').innerHTML=`<p><b>${x.o[i][1]?'Benar!':'Kurang tepat.'}</b> ${x.e}</p><button class="gold" onclick="qi++;qr()">Lanjut</button>`}
+function about(){return `<div class="card"><h2>Tentang & status</h2><p>Versi inti THERMOLAB. Berfungsi: 9 modul, lab kalorimeter, kalkulator ΔH, Hukum Hess, energi ikatan, emisi, kuis ${Q.length} soal dengan pembahasan, penyimpanan progres lokal.</p><p><b>Belum tersedia:</b> game center, bank 100 soal, mode guru, ekspor Excel/PDF, AI tutor (belum terhubung API), tabel periodik, animasi molekul. Data hanya di peramban ini.</p><button class="alt" onclick="if(confirm('Hapus semua progres?')){S={done:{},q:[]};save();route()}">Hapus progres</button></div>`}
+function route(){const h=location.hash.slice(1)||'dash';menu(h);document.querySelector('nav').classList.remove('open');V.innerHTML=h=='dash'?dash():h=='lab'?lab():h=='quiz'?quiz():h=='about'?about():/^m\d$/.test(h)?mod(+h[1]):dash();if(h=='quiz')qr();if(h=='m0')sy();if(h=='lab')bond();window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+</script></body></html>
